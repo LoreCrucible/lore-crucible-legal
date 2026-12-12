@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy — Lore Crucible</title>
+  <style>
+    body { max-width: 720px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — Lore Crucible</h1>
+  <p>Effective Date: December 1, 2026 | Developer: Federico Pizzi</p>
+  <p>
+    <a href="./index.html">Overview</a> |
+    <a href="./privacy.html">Privacy Policy</a> |
+    <a href="./terms.html">Terms &amp; AI Disclaimer</a>
+  </p>
+  <hr>
+
+  <p>
+    <strong>Summary:</strong> Lore Crucible does <strong>not</strong> collect, sell, track, or
+    transmit your personal data to any developer-controlled server. Your data remains on your
+    device, and AI/search requests go directly from your device to the third-party providers
+    you choose to configure.
+  </p>
+
+  <h2>1. Information We Do Not Collect</h2>
+  <p>
+    The Google Play release of <strong>Lore Crucible</strong> (<code>dev.federico.lorecrucible</code>)
+    operates as an offline-capable, local-first Bring-Your-Own-Key (BYOK) application:
+  </p>
+  <ul>
+    <li>We do <strong>not</strong> require registration, login, or user accounts.</li>
+    <li>We do <strong>not</strong> include advertising SDKs, analytics trackers, or crash-reporting telemetry.</li>
+    <li>We do <strong>not</strong> use cloud databases or sync services in this release.</li>
+    <li>All typography assets are bundled directly inside the app; the app does not contact external font servers at runtime.</li>
+  </ul>
+
+  <h2>2. Data Stored Locally on Your Device</h2>
+  <p>
+    Everything you create or configure in Lore Crucible is stored exclusively in your device's
+    private application storage:
+  </p>
+  <ul>
+    <li><strong>Rosters &amp; Battle History:</strong> Characters, scenarios, equipment, simulation results, and statistics are stored locally in an on-device SQLite database.</li>
+    <li><strong>App Preferences &amp; Endpoints:</strong> Theme, language, cosmology tiers, search settings, model catalogs, and custom OpenAI-compatible endpoint configurations (non-secret fields) are stored in local app preferences.</li>
+    <li><strong>API Keys:</strong> Any AI or search API keys you enter are encrypted on-device using Android Keystore-backed secure storage (<code>flutter_secure_storage</code>) and are never written to plain-text settings files.</li>
+    <li><strong>Images:</strong> Images you import from your device or cache from web URLs are saved inside the app's private storage directory.</li>
+  </ul>
+  <p>
+    Android cloud backup and device-to-device transfer are explicitly disabled in the app's
+    manifest and data extraction rules so your local databases, preferences, and API keys are
+    not automatically uploaded to cloud backups.
+  </p>
+
+  <h2>3. Third-Party Services You Configure (BYOK)</h2>
+  <p>
+    Lore Crucible is a client tool that lets you connect your own API keys or endpoints. When
+    you explicitly trigger actions that require network access—such as running a battle simulation,
+    analyzing an entity, testing endpoint connectivity, or refreshing a model catalog—your device
+    communicates <strong>directly</strong> with the third-party service you selected:
+  </p>
+  <ul>
+    <li><strong>AI Model Providers:</strong> Such as Google Gemini, OpenAI, DeepSeek, Anthropic, OpenRouter, TypeSafe, or custom OpenAI-compatible endpoints you configure. Prompts, character/scenario descriptions, and analysis text you submit are sent directly to that provider. All built-in providers use HTTPS (OpenRouter requests also include standard non-personal app attribution headers: <code>HTTP-Referer</code> and <code>X-Title: Lore Crucible</code>). If you manually configure a custom <code>http://</code> endpoint (for example on a local network), traffic to that address is unencrypted and configured at your own risk.</li>
+    <li><strong>Web Search Grounding Providers (Optional):</strong> If you enable web search, search queries generated for simulation context are sent directly to Tavily, Exa (over HTTPS), or your configured SearXNG instance (which defaults to HTTPS unless you explicitly configure an <code>http://</code> address at your own risk).</li>
+    <li><strong>Remote Roster Image URLs (Optional):</strong> If you attach an external <code>https://</code> or <code>http://</code> image URL to a roster item, your device fetches that image directly from the specified host to cache it locally (private/loopback network hosts are blocked). Plain <code>http://</code> image URLs are fetched unencrypted at your own risk.</li>
+  </ul>
+  <p>
+    We do not intercept, log, or act as an intermediary for these requests. Any data processed by
+    third-party providers is governed by their respective privacy policies and terms of service.
+  </p>
+
+  <h2>4. File Import &amp; Export</h2>
+  <p>
+    When you import or export JSON backups or Markdown battle dossiers using your device's file
+    picker, the files are read from or written to the location you choose on your device. No
+    imported or exported files are uploaded to us.
+  </p>
+
+  <h2>5. Voluntary Support &amp; AI Output Reports</h2>
+  <p>
+    If you choose to contact us via email or use the in-app <strong>Report AI Output</strong>
+    action (which opens your device's email client or copies a report template), sending that
+    email is strictly voluntary. The pre-filled report template includes only the report category,
+    app version, active model identifier, surface name, and any notes you type—it excludes API
+    keys and simulation prompts. Any email you send is processed solely on the basis of your
+    voluntary submission and our legitimate interest in reviewing reports or responding to support
+    inquiries, is retained only as long as needed to resolve your request, and will be deleted upon
+    request. If you are located in the EEA or UK, you have the right to request access to or
+    erasure of any correspondence you sent us and the right to lodge a complaint with your local
+    data protection supervisory authority.
+  </p>
+
+  <h2>6. Data Deletion &amp; Your Control</h2>
+  <p>Because we do not store your data on any server, you have direct control over all data on your device:</p>
+  <ul>
+    <li>Delete individual roster entries, battle records, or API keys directly inside the app.</li>
+    <li>Inspect and wipe cached or imported images from <strong>Settings &rarr; Image Storage</strong>.</li>
+    <li>Permanently erase all app data and stored keys at any time by clearing the app's storage in Android system settings or uninstalling Lore Crucible.</li>
+  </ul>
+
+  <h2>7. Children's Privacy</h2>
+  <p>
+    Lore Crucible is not directed to children under the age of 13 (or the applicable age of
+    digital consent in your jurisdiction), and we do not knowingly collect personal data from
+    children.
+  </p>
+
+  <h2>8. Changes to This Policy</h2>
+  <p>
+    If future versions of Lore Crucible introduce optional online features (such as community
+    sharing), this Privacy Policy will be updated before those features are enabled.
+  </p>
+
+  <h2>9. Contact Us</h2>
+  <p>
+    If you have any questions about this Privacy Policy, please contact:<br>
+    Federico Pizzi<br>
+    Email: <a href="mailto:lore.crucible@proton.me">lore.crucible@proton.me</a>
+  </p>
+
+  <hr>
+  <p><small>&copy; 2026 Federico Pizzi — Lore Crucible</small></p>
+</body>
+</html>
